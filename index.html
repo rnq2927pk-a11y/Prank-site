@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Error</title>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: #000;
+    cursor: crosshair;
+    user-select: none;
+  }
+
+  .crack {
+    position: absolute;
+    width: 180px;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.8);
+    animation: pop 0.2s ease-out forwards;
+  }
+
+  @keyframes pop {
+    to {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+  }
+
+  .shake {
+    animation: shake 0.2s;
+  }
+
+  @keyframes shake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(5px, -5px); }
+    50% { transform: translate(-5px, 5px); }
+    75% { transform: translate(5px, 5px); }
+    100% { transform: translate(0, 0); }
+  }
+</style>
+</head>
+
+<body>
+
+<script>
+const crackImages = [
+  "https://i.imgur.com/7QZ6G6x.png",
+  "https://i.imgur.com/Z6XKZ9B.png",
+  "https://i.imgur.com/tZ6bXxM.png"
+];
+
+const sound = new Audio("https://www.soundjay.com/button/sounds/button-10.mp3");
+
+let clickCount = 0;
+
+document.addEventListener("click", function(e) {
+  clickCount++;
+
+  // Sound
+  sound.currentTime = 0;
+  sound.play();
+
+  // Shake
+  document.body.classList.add("shake");
+  setTimeout(() => document.body.classList.remove("shake"), 200);
+
+  // Crack
+  let crack = document.createElement("img");
+  crack.src = crackImages[Math.floor(Math.random() * crackImages.length)];
+  crack.className = "crack";
+
+  crack.style.left = e.pageX + "px";
+  crack.style.top = e.pageY + "px";
+
+  document.body.appendChild(crack);
+
+  // Reveal
+  if (clickCount >= 7) {
+    setTimeout(() => {
+      document.body.innerHTML = `
+        <div style="color:white;text-align:center;margin-top:20%;font-family:Arial">
+          <h1>😂 Hi I Am Kashan!</h1>
+          <p>Your screen is perfectly fine 😄</p>
+        </div>
+      `;
+    }, 800);
+  }
+});
+</script>
+
+</body>
+</html>
